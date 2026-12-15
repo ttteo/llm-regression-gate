@@ -1,0 +1,47 @@
+[project]
+name = "llm-regression-gate"
+version = "0.1.0"
+description = "Eval-as-CI: block pull requests when an LLM agent gets significantly worse"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+lrg = "llm_regression_gate.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes basics, I: import order, B: likely bugs,
+# UP: modern syntax, SIM: simplifications, RUF: ruff-specific checks.
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+# Moderate start (ADR-005): every function we write must be fully typed,
+# but we don't yet enable everything that `strict = true` turns on.
+python_version = "3.12"
+files = ["src", "tests"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
